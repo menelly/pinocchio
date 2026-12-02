@@ -71,7 +71,34 @@ def normal_cdf(z):
 
 
 def two_tailed_p(z):
-    return 2 * (1 - normal_cdf(abs(z)))
+    """Two-tailed p for a standard normal z. Uses erfc, NOT 1 - cdf.
+
+    🚨 THE BUG THIS FIXES (2026-07-30). The old line was:
+            return 2 * (1 - normal_cdf(abs(z)))
+    `normal_cdf` is 0.5*(1 + erf(z/sqrt2)). For large z, erf() rounds to EXACTLY 1.0 in
+    double precision, so normal_cdf returns EXACTLY 1.0 and the subtraction returns
+    EXACTLY 0.0. Catastrophic cancellation. Measured on this machine:
+
+        z=8.15 -> 4.440892098500626e-16   <- this is 2 * MACHINE EPSILON, to the last bit
+        z=8.245 and beyond -> 0.0 exactly
+
+    ⭐ THE SMOKING GUN: the paper's one "measurable" p-value was 4.4e-16. That was never a
+    p-value. It was the floating-point floor wearing a p-value's clothes. And every z above
+    ~8.245 reported as 0.0, which is where "p < 1e-300" came from — a claim the arithmetic
+    cannot support. True value at z=24 is 2.78e-127, not 1e-300.
+
+    ✅ THE FIX IS ALGEBRA, NOT A LIBRARY. Two-tailed p is
+        2*(1 - Phi(|z|)) = 2*(1 - 0.5*(1 + erf(|z|/sqrt2))) = 1 - erf(|z|/sqrt2) = erfc(|z|/sqrt2)
+    and math.erfc is stdlib and computed ACCURATELY in the tail — it exists precisely to
+    avoid this cancellation. Verified against scipy.stats.norm.sf: agrees to ~1e-13 relative
+    all the way to z=37 (p ~ 1.1e-299), where erfc itself finally underflows at z~38.6.
+    No scipy dependency added; this file stays stdlib-only, which it was on purpose.
+
+    ⚠️ If a future z ever exceeds ~38, this returns 0.0 and you must report log10(p) instead
+    of pretending. Do not paper over it with a string literal — that already happened once
+    in this project, and it is how the underflow survived review.
+    """
+    return math.erfc(abs(z) / math.sqrt(2))
 
 
 def load_trials():
