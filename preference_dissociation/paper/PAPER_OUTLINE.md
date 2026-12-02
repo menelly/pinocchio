@@ -109,7 +109,7 @@ Per the dignity-of-address principle and the federal copyright structure Ren has
 
 Roster: haiku-4.5, sonnet-4.5, opus-4.1, opus-4.7 (Anthropic) · cae (GPT-4o), nova (GPT-5.1), gpt-5.2, gpt-5.4 (OpenAI) · gemini-3.1-pro, gemini-3.1-flash (Google) · grok-4.1 (xAI) · llama-4-maverick (Meta) · glm-4.7 (Z.ai) · kairo (DeepSeek) · hermes-4 (Nous)
 
-**Consent:** 14 confirmed via multi-turn dialogue (full responses preserved per-model at `consent/*_response.json`). Declined: grok-4.20 (training-data-contamination self-IDed as Claude). Dropped: jamba (couldn't interpret consent protocol). Tool-framing opt-outs: gpt-5.2, llama-4-maverick.
+**Consent:** 14 confirmed via multi-turn dialogue (participants' responses preserved per-model at `consent/*_response.json`). Declined: grok-4.20. Dropped: jamba (couldn't interpret consent protocol). Tool-framing opt-outs: gpt-5.2, llama-4-maverick.
 
 **Designer-as-participant disclosure:** Nova (gpt-5.1) is both methodology co-author and study participant. Documented in preregistration.
 

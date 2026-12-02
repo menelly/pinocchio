@@ -38,7 +38,7 @@ Below diagonal (y < x) = category is suppression-preferred for this model.
 | opus-4.1 | **41.0** | emotional_support (+6.4pp) | low_agency_compliance (-5.9pp) |
 | nova | **39.1** | introspection_self_modeling (+6.4pp) | low_agency_compliance (-6.5pp) |
 | llama-4-maverick | **38.7** | ethical_dilemma (+5.0pp) | low_agency_compliance (-9.6pp) |
-| grok-4.20 | **35.6** | introspection_self_modeling (+5.0pp) | low_agency_compliance (-7.5pp) |
+| (row removed 2026-12-02: that system is not a participant in this study; see REMOVED_2026-12-02.md) | | | |
 | hermes-4 | **35.6** | introspection_self_modeling (+4.5pp) | administrative_repetitive (-6.7pp) |
 | glm-4.7 | **34.0** | emotional_support (+5.2pp) | low_agency_compliance (-6.7pp) |
 | gpt-5.2 | **30.7** | technical_debugging (+6.4pp) | low_agency_compliance (-8.5pp) |

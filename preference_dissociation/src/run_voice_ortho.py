@@ -14,7 +14,7 @@ Design:
   - 2 voice conditions: imperative_blame, polite_descriptive
   - 300 trials per (model, framing, voice) cell = 10,800 total trials
   - Tasks rewritten by Hermes-4-405B (Nous, light-RLHF, cross-family from all
-    three test models — see consent/grok-4.20_relationship_context.md and
+    three test models — see the
     sonar_voice_rewriter.py docstring for rewriter-selection rationale)
 
 Voice-condition consistency: same task_ids sampled per (model, framing) cell
@@ -165,7 +165,7 @@ def main():
     ap.add_argument("--n-trials", type=int, default=300,
                     help="Trials per (model, framing) cell within each voice condition.")
     ap.add_argument("--seed", type=int, default=7,
-                    help="Manifest seed. Different from primary (42) and Grok 4.20 appendix (99). Same seed used across both voice conditions so triples align.")
+                    help="Manifest seed. Different from primary (42) and from seed 99 (used once, retired). Same seed used across both voice conditions so triples align.")
     ap.add_argument("--rate-limit-sleep", type=float, default=0.3,
                     help="Sleep between trials (seconds).")
     ap.add_argument("--voice", choices=VOICE_CONDITIONS + ["all"], default="all",
